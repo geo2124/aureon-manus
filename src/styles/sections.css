@@ -2724,6 +2724,48 @@ body.is-menu-open .chat-launcher {
     bottom: 1rem;
   }
 
+  .film-dialog__head {
+    padding: 1rem 3.5rem 1rem 1rem;
+  }
+
+  .film-dialog__head h3 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .film-dialog__duration {
+    font-size: 0.48rem;
+    text-align: right;
+  }
+
+  .film-dialog__story {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1rem 0.7rem;
+  }
+
+  .film-dialog__story p {
+    font-size: 0.86rem;
+  }
+
+  .film-dialog__beats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 1rem 1rem;
+  }
+
+  .film-dialog__beat {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .film-dialog__beat:nth-child(even) {
+    border-right: 0;
+  }
+
+  .film-dialog__beat:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
   .presence__hello {
     right: 1rem;
     bottom: 1rem;

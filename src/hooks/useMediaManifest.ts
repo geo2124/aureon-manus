@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react'
 export type MediaManifest = {
   robot: string | null
   introVideo: string | null
+  introPoster: string | null
   stills: string[]
 }
 
 const emptyManifest: MediaManifest = {
   robot: null,
   introVideo: null,
+  introPoster: null,
   stills: [],
 }
 
@@ -24,6 +26,7 @@ export function useMediaManifest() {
         setManifest({
           robot: typeof data.robot === 'string' ? data.robot : null,
           introVideo: typeof data.introVideo === 'string' ? data.introVideo : null,
+          introPoster: typeof data.introPoster === 'string' ? data.introPoster : null,
           stills: Array.isArray(data.stills)
             ? data.stills.filter((item): item is string => typeof item === 'string')
             : [],

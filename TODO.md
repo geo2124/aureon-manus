@@ -9,6 +9,7 @@
 - [x] Present Aureon as a personable robot/agent with mission, personality, operating principles, and a premium media stage.
 - [x] Reserve polished, replaceable placements for the official robot imagery and introduction video without broken or unfinished visuals.
 - [x] Include clear cues for users to meet Aureon, watch the introduction, or start a conversation.
+- [x] Incorporate the supplied 10-second birth-reveal video in Aureon's Presence stage with a cinematic poster, native controls, a concise visual synopsis, and time-coded jump points for its reveal beats.
 
 ## 3. Interactive Aur engine explorer
 - [x] Compare Aur1, Aur2, and Aur3 with distinct positioning, strengths, processing profiles, and sports analytics use cases.

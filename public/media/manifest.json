@@ -1,5 +1,6 @@
 {
   "robot": "/media/aureon-unit-01.webp",
-  "introVideo": null,
+  "introVideo": "/media/aureon-birth.mp4",
+  "introPoster": "/media/aureon-birth-poster.jpg",
   "stills": []
 }

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, MessageCircle, Play } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { persona } from '../data/content'
 import { useMediaManifest } from '../hooks/useMediaManifest'
 import { openAureonChat } from '../lib/chat'
@@ -27,6 +27,13 @@ const principles = [
   },
 ]
 
+const filmBeats = [
+  { time: '00:01', title: 'Signal', seconds: 1 },
+  { time: '00:03', title: 'Presence', seconds: 3 },
+  { time: '00:05', title: 'Perception', seconds: 5 },
+  { time: '00:09', title: 'Signature', seconds: 9 },
+]
+
 const dossier = [
   { label: 'Designation', value: persona.designation },
   { label: 'Height', value: persona.height },
@@ -40,8 +47,29 @@ export function Presence() {
   const [filmOpen, setFilmOpen] = useState(false)
   const [greetingOpen, setGreetingOpen] = useState(false)
   const [greetingIndex, setGreetingIndex] = useState(0)
+  const [activeBeat, setActiveBeat] = useState(filmBeats[0].time)
+  const filmVideoRef = useRef<HTMLVideoElement>(null)
   const media = useMediaManifest()
   const robotSrc = media.robot ?? '/media/aureon-unit-01.webp'
+
+  const openFilm = () => {
+    setActiveBeat(filmBeats[0].time)
+    setFilmOpen(true)
+  }
+
+  const seekToBeat = (seconds: number, time: string) => {
+    const video = filmVideoRef.current
+    if (!video) return
+    video.currentTime = seconds
+    setActiveBeat(time)
+    void video.play().catch(() => undefined)
+  }
+
+  const updateFilmBeat = () => {
+    const currentTime = filmVideoRef.current?.currentTime ?? 0
+    const beat = [...filmBeats].reverse().find((item) => currentTime >= item.seconds)
+    setActiveBeat(beat?.time ?? filmBeats[0].time)
+  }
 
   const sayHello = () => {
     if (!greetingOpen) {
@@ -120,12 +148,12 @@ export function Presence() {
                   ) : null}
                 </AnimatePresence>
 
-                <button type="button" className="presence__play" onClick={() => setFilmOpen(true)}>
+                <button type="button" className="presence__play" onClick={openFilm} aria-label="Play Aureon's birth reveal">
                   <span className="presence__play-icon">
                     <Play size={18} fill="currentColor" aria-hidden="true" />
                   </span>
                   <span>
-                    <small>Introduction film</small>
+                    <small>Birth reveal / 00:10</small>
                     <strong>Meet Aureon</strong>
                   </span>
                 </button>
@@ -138,7 +166,7 @@ export function Presence() {
 
               <div className="presence__media-foot">
                 <span>FIG. 01 / FIELD UNIT</span>
-                <span>GOLD APERTURE / 240 FPS</span>
+                <span>ORIGIN / 00:10</span>
                 <span className="presence__live"><i aria-hidden="true" /> presence detected</span>
               </div>
 
@@ -216,26 +244,58 @@ export function Presence() {
         </Reveal>
       </div>
 
-      <Dialog open={filmOpen} onClose={() => setFilmOpen(false)} label="Aureon introduction film" className="film-dialog">
+      <Dialog open={filmOpen} onClose={() => setFilmOpen(false)} label="The birth of Aureon" className="film-dialog">
         <div className="film-dialog__head">
           <div>
-            <span className="eyebrow">Aureon / Film 01</span>
-            <h3>Meet the observer.</h3>
+            <span className="eyebrow">Origin / Unit 01</span>
+            <h3>The birth of Aureon.</h3>
           </div>
-          <span className="film-dialog__duration">01:24</span>
+          <span className="film-dialog__duration">{media.introVideo ? '00:10 / ORIGIN FILM' : 'FILM OFFLINE'}</span>
         </div>
         {media.introVideo ? (
-          <video className="film-dialog__video" src={media.introVideo} controls autoPlay playsInline>
-            Your browser does not support embedded video.
-          </video>
+          <>
+            <video
+              ref={filmVideoRef}
+              className="film-dialog__video"
+              src={media.introVideo}
+              poster={media.introPoster ?? undefined}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              aria-label="Aureon's birth reveal: the logo becomes Unit 01, reads a football pitch, and returns to the brand mark."
+              onTimeUpdate={updateFilmBeat}
+            >
+              Your browser does not support embedded video.
+            </video>
+            <div className="film-dialog__story">
+              <p>A mark ignites. Unit 01 takes shape. Then the game comes into view.</p>
+              <span className="mono-label">Four beats / one origin</span>
+            </div>
+            <nav className="film-dialog__beats" aria-label="Birth reveal chapters">
+              {filmBeats.map((beat) => (
+                <button
+                  type="button"
+                  className="film-dialog__beat"
+                  key={beat.time}
+                  aria-label={`Jump to ${beat.title} at ${beat.time}`}
+                  aria-current={activeBeat === beat.time ? 'step' : undefined}
+                  onClick={() => seekToBeat(beat.seconds, beat.time)}
+                >
+                  <span>{beat.time}</span>
+                  <strong>{beat.title}</strong>
+                </button>
+              ))}
+            </nav>
+          </>
         ) : (
           <div className="film-dialog__premiere">
             <AureonCore compact />
             <div className="film-dialog__premiere-copy">
-              <span className="mono-label">Official introduction / premiere</span>
+              <span className="mono-label">Origin film / Unit 01</span>
               <p>
-                The official Aureon film will live here. Until then, this is the presence: patient,
-                precise, and already watching.
+                The birth reveal is not available right now. Aureon is still here: patient, precise,
+                and already watching.
               </p>
               <button type="button" className="text-link" onClick={() => { setFilmOpen(false); openAureonChat('Who are you, Aureon?') }}>
                 Start a conversation instead <ArrowUpRight size={16} aria-hidden="true" />

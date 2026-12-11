@@ -120,6 +120,8 @@ All three levels do the same core work; they differ in access and depth:
 
 `public/media/` holds:
 - `aureon-unit-01.webp` — the supplied robot render, checkerboard removed and composited on the stage black.
-- `manifest.json` — points `robot` at the render and reserves `introVideo` / `stills` for later media.
+- `aureon-birth.mp4` — the supplied 10-second cinematic origin reveal, linked from the Presence-stage play control.
+- `aureon-birth-poster.jpg` — a key frame from the reveal, used as the video poster while playback initializes.
+- `manifest.json` — points `robot`, `introVideo`, and optional `introPoster` at their local assets; `stills` remains reserved for later media.
 
-The film dialog falls back to a finished brand-led premiere state until an intro video is supplied.
+The accessible film dialog uses native video controls, a concise visual synopsis, and four time-coded jump points (signal, presence, perception, signature). If the video URL is absent, it falls back to a finished brand-led premiere state.

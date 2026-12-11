@@ -1851,9 +1851,73 @@ body.is-menu-open .aureon-cursor__ring {
 }
 
 .film-dialog__video {
+  display: block;
   width: 100%;
-  max-height: 70vh;
+  max-height: min(58svh, 560px);
   background: #000;
+}
+
+.film-dialog__story {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.2rem 1.8rem 0.8rem;
+}
+
+.film-dialog__story p {
+  color: var(--bone-dim);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.film-dialog__story > span {
+  flex: 0 0 auto;
+}
+
+.film-dialog__beats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 1.8rem 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.film-dialog__beat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  transition: background 0.25s ease;
+}
+
+.film-dialog__beat:last-child {
+  border-right: 0;
+}
+
+.film-dialog__beat:hover,
+.film-dialog__beat[aria-current='step'] {
+  background: rgba(217, 179, 91, 0.09);
+}
+
+.film-dialog__beat span {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.film-dialog__beat strong {
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 500;
 }
 
 .film-dialog__premiere {
