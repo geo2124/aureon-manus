@@ -25,6 +25,7 @@
 - [x] Present a distinctive studio-produced podcast concept with guest conversations, question-and-answer format, and YouTube-first distribution.
 - [x] Provide a browsable episode showcase with selectable episodes, guest details, durations, topics, and a play/watch treatment.
 - [x] Keep the podcast visually connected to Aureon while giving it its own editorial identity.
+- [x] Use the supplied Aureon studio photo as the SIGNAL host image in the featured podcast artwork, with meaningful alt text and a responsive crop.
 
 ## 6. Pricing and conversion
 - [x] Provide clear prototype pricing tiers with monthly/annual toggle, prices, inclusions, recommended tier, and calls to action.

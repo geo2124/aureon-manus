@@ -4,6 +4,7 @@ export type MediaManifest = {
   robot: string | null
   introVideo: string | null
   introPoster: string | null
+  podcastHost: string | null
   stills: string[]
 }
 
@@ -11,6 +12,7 @@ const emptyManifest: MediaManifest = {
   robot: null,
   introVideo: null,
   introPoster: null,
+  podcastHost: null,
   stills: [],
 }
 
@@ -27,6 +29,7 @@ export function useMediaManifest() {
           robot: typeof data.robot === 'string' ? data.robot : null,
           introVideo: typeof data.introVideo === 'string' ? data.introVideo : null,
           introPoster: typeof data.introPoster === 'string' ? data.introPoster : null,
+          podcastHost: typeof data.podcastHost === 'string' ? data.podcastHost : null,
           stills: Array.isArray(data.stills)
             ? data.stills.filter((item): item is string => typeof item === 'string')
             : [],

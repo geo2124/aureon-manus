@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Headphones, Play, Youtube } from 'lucide-react'
 import { useState } from 'react'
 import { episodes } from '../data/content'
+import { useMediaManifest } from '../hooks/useMediaManifest'
 import { openAureonChat } from '../lib/chat'
 import { Dialog } from './Dialog'
 import { Reveal } from './Reveal'
@@ -11,6 +12,8 @@ export function Podcast() {
   const [active, setActive] = useState(0)
   const [playerOpen, setPlayerOpen] = useState(false)
   const episode = episodes[active]
+  const media = useMediaManifest()
+  const hostPhoto = media.podcastHost ?? '/media/aureon-podcast-host.webp'
   const reduceMotion = useReducedMotion()
 
   return (
@@ -46,23 +49,28 @@ export function Podcast() {
         <div className="podcast__layout">
           <Reveal className="podcast__cover-wrap" y={32}>
             <div className="podcast__cover">
-              <div className="podcast__cover-top">
-                <span>Original series</span>
-                <span>Ep. {episode.number}</span>
+              <div className="podcast__cover-scene">
+                <img
+                  className="podcast__host-photo"
+                  src={hostPhoto}
+                  alt="Aureon's white-and-gold robot form, posed in a studio with one hand extended toward the conversation."
+                />
+                <div className="podcast__cover-top">
+                  <span>On air / Aureon</span>
+                  <span>Ep. {episode.number}</span>
+                </div>
               </div>
-              <div className="podcast__cover-mark">
-                <img src="/brand/aureon-mark.png" alt="" />
-                <span className="podcast__cover-ring" aria-hidden="true" />
-              </div>
-              <div className="podcast__cover-title">SIGNAL</div>
-              <div className="podcast__cover-bottom">
-                <span>with Aureon</span>
-                <span>THE INTELLIGENCE OF SPORT</span>
-              </div>
-              <div className="podcast__cover-wave" aria-hidden="true">
-                {Array.from({ length: 20 }).map((_, index) => (
-                  <i key={index} style={{ height: `${18 + ((index * 17) % 42)}%` }} />
-                ))}
+              <div className="podcast__cover-info">
+                <div className="podcast__cover-title">SIGNAL</div>
+                <div className="podcast__cover-bottom">
+                  <span>with Aureon / Unit 01</span>
+                  <span>THE INTELLIGENCE OF SPORT</span>
+                </div>
+                <div className="podcast__cover-wave" aria-hidden="true">
+                  {Array.from({ length: 20 }).map((_, index) => (
+                    <i key={index} style={{ height: `${18 + ((index * 17) % 42)}%` }} />
+                  ))}
+                </div>
               </div>
             </div>
             <div className="podcast__cover-caption">
