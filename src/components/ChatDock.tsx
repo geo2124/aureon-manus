@@ -15,7 +15,7 @@ type Message = {
 const initialMessage: Message = {
   id: 'aureon-intro',
   role: 'aureon',
-  text: 'Good to meet you. I am Aureon. I see the game in layers — from the first look to the next move. What would you like to understand?',
+  text: 'Good to meet you. I am Aureon. I see the game before most people finish watching it. Ask me about a sport, a model level, or the right place to start.',
 }
 
 export function ChatDock() {

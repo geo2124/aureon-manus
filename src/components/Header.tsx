@@ -6,7 +6,7 @@ import { openAureonChat } from '../lib/chat'
 const navItems = [
   { label: 'Presence', href: '#presence' },
   { label: 'Perception', href: '#perception' },
-  { label: 'Engines', href: '#engines' },
+  { label: 'Models', href: '#engines' },
   { label: 'Arenas', href: '#sports' },
   { label: 'Signal', href: '#signal' },
   { label: 'Access', href: '#access' },

@@ -1,14 +1,14 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Layers3 } from 'lucide-react'
+import { ArrowUpRight, Layers3, Minus } from 'lucide-react'
 import { useState } from 'react'
-import { engines } from '../data/content'
+import { models } from '../data/content'
 import { openAureonChat } from '../lib/chat'
 import { Reveal } from './Reveal'
 import { SectionIntro } from './SectionIntro'
 
 export function EngineExplorer() {
   const [selected, setSelected] = useState(1)
-  const engine = engines[selected]
+  const model = models[selected]
   const reduceMotion = useReducedMotion()
 
   return (
@@ -16,44 +16,50 @@ export function EngineExplorer() {
       <div className="page-shell">
         <SectionIntro
           index="04"
-          eyebrow="Intelligence / The Aur engines"
+          eyebrow="Intelligence / The model levels"
           title={
             <>
-              Three layers.
+              Three levels.
               <br />
               <span className="text-gold">One mind.</span>
             </>
           }
-          copy="Aur is not a product name. It is a way of paying attention. Each engine adds a deeper layer of understanding to the same moving picture — and each one can change what you are able to see."
+          copy="Lite, Pro and Ultimate do the same core work — they watch, understand and anticipate the same moving picture. What changes is how much of that mind you can reach: the free tier, the extra features, and how far the operation can go."
         />
 
         <div className="engine-explorer">
           <Reveal className="engine-detail" y={32}>
             <div className="engine-detail__topline">
-              <span className="eyebrow">Engine {engine.index} / {engine.tier}</span>
+              <span className="eyebrow">
+                Model {model.index} / {model.layer}
+              </span>
               <span className="engine-detail__output">
                 <Layers3 size={14} strokeWidth={1.6} aria-hidden="true" />
-                {engine.output}
+                {model.output}
               </span>
             </div>
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={engine.id}
+                key={model.id}
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
                 transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="engine-detail__name">
-                  <span>{engine.index}</span>
-                  <h3>{engine.name}</h3>
+                  <span>{model.index}</span>
+                  <h3>{model.name}</h3>
                 </div>
-                <p className="engine-detail__tagline">{engine.tagline}</p>
-                <p className="engine-detail__description">{engine.description}</p>
+                <div className="engine-detail__tags">
+                  <span className="tag">{model.level}</span>
+                  <span className="tag tag--gold">{model.access}</span>
+                </div>
+                <p className="engine-detail__tagline">{model.tagline}</p>
+                <p className="engine-detail__description">{model.description}</p>
 
                 <div className="engine-metrics">
-                  {engine.metrics.map((metric) => (
+                  {model.metrics.map((metric) => (
                     <div className="engine-metric" key={metric.label}>
                       <div className="engine-metric__label">
                         <span>{metric.label}</span>
@@ -71,9 +77,9 @@ export function EngineExplorer() {
                 </div>
 
                 <div className="engine-detail__capabilities">
-                  <span className="mono-label">What it makes possible</span>
+                  <span className="mono-label">What this level unlocks</span>
                   <ul>
-                    {engine.capabilities.map((capability) => (
+                    {model.capabilities.map((capability) => (
                       <li key={capability}>
                         <span aria-hidden="true">+</span>
                         {capability}
@@ -82,17 +88,29 @@ export function EngineExplorer() {
                   </ul>
                 </div>
 
+                <div className="engine-detail__limits">
+                  <span className="mono-label">Where it holds back</span>
+                  <ul>
+                    {model.limits.map((limit) => (
+                      <li key={limit}>
+                        <Minus size={13} strokeWidth={1.6} aria-hidden="true" />
+                        {limit}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className="engine-detail__bottom">
                   <div>
                     <span className="mono-label">Best for</span>
-                    <p>{engine.bestFor}</p>
+                    <p>{model.bestFor}</p>
                   </div>
                   <button
                     type="button"
                     className="text-link text-link--small"
-                    onClick={() => openAureonChat(`Tell me more about ${engine.name}`)}
+                    onClick={() => openAureonChat(`Tell me more about ${model.name}`)}
                   >
-                    Ask about {engine.name}
+                    Ask about {model.name}
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </div>
@@ -113,19 +131,19 @@ export function EngineExplorer() {
                 <span>AUR<br />CORE</span>
               </div>
 
-              {engines.map((item, index) => (
+              {models.map((item, index) => (
                 <button
                   key={item.id}
                   type="button"
                   className={`engine-node engine-node--${index + 1} ${selected === index ? 'is-active' : ''}`}
                   onClick={() => setSelected(index)}
                   aria-pressed={selected === index}
-                  aria-label={`Select ${item.name}, ${item.tier}`}
+                  aria-label={`Select ${item.name}, ${item.level}, ${item.access}`}
                 >
                   <span className="engine-node__halo" aria-hidden="true" />
                   <span className="engine-node__number">{item.index}</span>
                   <span className="engine-node__name">{item.name}</span>
-                  <span className="engine-node__tier">{item.tier}</span>
+                  <span className="engine-node__tier">{item.level}</span>
                 </button>
               ))}
 
@@ -134,7 +152,7 @@ export function EngineExplorer() {
             </div>
 
             <div className="engine-stack">
-              {engines.map((item, index) => (
+              {models.map((item, index) => (
                 <button
                   key={item.id}
                   type="button"
@@ -143,12 +161,12 @@ export function EngineExplorer() {
                 >
                   <span>{item.index}</span>
                   <strong>{item.name}</strong>
-                  <small>{item.tier}</small>
+                  <small>{item.access}</small>
                 </button>
               ))}
             </div>
             <p className="engine-visual__note">
-              <span aria-hidden="true">↳</span> Select a layer to see how Aureon changes its attention.
+              <span aria-hidden="true">↳</span> Select a level to see how much of Aureon you can reach.
             </p>
           </Reveal>
         </div>
@@ -156,9 +174,9 @@ export function EngineExplorer() {
         <Reveal className="engine-principle" y={24}>
           <span className="engine-principle__mark" aria-hidden="true">✦</span>
           <p>
-            One intelligence, three depths of attention. <span>Start where your questions are — then go deeper.</span>
+            One mind, three levels of access. <span>Start where your questions are — then go deeper.</span>
           </p>
-          <span className="mono-label">Aur1 / Aur2 / Aur3</span>
+          <span className="mono-label">Lite / Pro / Ultimate</span>
         </Reveal>
       </div>
     </section>

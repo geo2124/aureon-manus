@@ -1,85 +1,101 @@
-export type Engine = {
-  id: 'aur1' | 'aur2' | 'aur3'
+export type Model = {
+  id: 'lite' | 'pro' | 'ultimate'
   index: string
   name: string
-  tier: string
+  level: string
+  access: string
+  layer: string
   tagline: string
   description: string
   bestFor: string
   output: string
   metrics: { label: string; value: number; note: string }[]
   capabilities: string[]
+  limits: string[]
   sports: string[]
 }
 
-export const engines: Engine[] = [
+export const models: Model[] = [
   {
-    id: 'aur1',
+    id: 'lite',
     index: '01',
-    name: 'Aur1',
-    tier: 'Perception',
+    name: 'Lite',
+    level: 'Level 01',
+    access: 'Free tier',
+    layer: 'Perception',
     tagline: 'Every moment, indexed.',
     description:
-      'The fast layer. Aur1 watches raw footage in real time, recognizes players, objects, and events, and turns an hour of video into searchable moments in minutes.',
-    bestFor: 'Creators, scouts, and media teams that need the right clip before the conversation moves on.',
+      'The same core mind, with the door left open. Lite watches raw footage in real time, recognises players, objects and events, and turns an hour of video into searchable moments. Generous on the free tier, deliberately light on the advanced controls.',
+    bestFor:
+      'Creators, scouts and first looks — anyone who needs the right clip before the conversation moves on.',
     output: 'Clip intelligence',
     metrics: [
-      { label: 'Velocity', value: 96, note: 'near real-time' },
-      { label: 'Coverage', value: 82, note: 'single-angle' },
-      { label: 'Context', value: 54, note: 'event-level' },
+      { label: 'Speed', value: 98, note: 'near real-time' },
+      { label: 'Context', value: 58, note: 'event-level' },
+      { label: 'Reach', value: 62, note: 'single angle' },
     ],
     capabilities: [
       'Player and ball tracking',
       'Event detection and timestamping',
       'Automatic highlight assembly',
       'Natural-language clip retrieval',
+      '30 free hours of footage every month',
     ],
+    limits: ['Single camera angle', 'No tactical dashboards', 'No live match mode'],
     sports: ['Football', 'Basketball', 'Tennis'],
   },
   {
-    id: 'aur2',
+    id: 'pro',
     index: '02',
-    name: 'Aur2',
-    tier: 'Understanding',
+    name: 'Pro',
+    level: 'Level 02',
+    access: 'Free tier + subscription',
+    layer: 'Understanding',
     tagline: 'The pattern behind the play.',
     description:
-      'The interpretive layer. Aur2 connects events into tactics, reads pressure and space, and gives coaches and analysts a shared language for what actually happened.',
-    bestFor: 'Clubs and federations building repeatable tactical workflows across a full season.',
+      'Everything Lite does, with the tactical layer switched on. Pro connects events into shape, pressure and space, and gives a staff one shared language for what actually happened. More features, a smaller free allowance.',
+    bestFor: 'Clubs and performance departments that want a repeatable read of the game across a season.',
     output: 'Tactical intelligence',
     metrics: [
-      { label: 'Velocity', value: 74, note: 'near-live' },
-      { label: 'Coverage', value: 91, note: 'multi-entity' },
-      { label: 'Context', value: 86, note: 'tactical' },
+      { label: 'Speed', value: 86, note: 'near-live' },
+      { label: 'Context', value: 88, note: 'tactical' },
+      { label: 'Reach', value: 84, note: 'two angles' },
     ],
     capabilities: [
       'Formation and shape recognition',
       'Pressure, space, and momentum models',
       'Player and unit performance profiles',
       'Opponent pattern discovery',
+      '150 hours of footage every month',
     ],
+    limits: ['Five free hours each month', 'Live match mode is an add-on'],
     sports: ['Football', 'Basketball', 'Cricket'],
   },
   {
-    id: 'aur3',
+    id: 'ultimate',
     index: '03',
-    name: 'Aur3',
-    tier: 'Foresight',
+    name: 'Ultimate',
+    level: 'Level 03',
+    access: 'Subscription only',
+    layer: 'Foresight',
     tagline: 'See what the game is becoming.',
     description:
-      'The contextual layer. Aur3 fuses multiple angles, historical patterns, and live match state to model probability, surface risk, and prepare the next decision before it is obvious.',
-    bestFor: 'Elite operations, broadcast desks, and leagues that need live, explainable foresight at scale.',
+      'The most advanced Aureon, and the only level without a free tier. Ultimate fuses every angle, historical pattern and live match state into explainable foresight — the version that cannot wait for the replay.',
+    bestFor: 'Leagues, broadcast desks and federations that need live, explainable foresight at scale.',
     output: 'Predictive intelligence',
     metrics: [
-      { label: 'Velocity', value: 62, note: 'live inference' },
-      { label: 'Coverage', value: 98, note: 'multi-angle' },
-      { label: 'Context', value: 97, note: 'match-aware' },
+      { label: 'Speed', value: 74, note: 'live inference' },
+      { label: 'Context', value: 98, note: 'match-aware' },
+      { label: 'Reach', value: 100, note: 'unlimited angles' },
     ],
     capabilities: [
       'Multi-angle scene fusion',
       'Live probability and risk modelling',
       'Broadcast-ready insight generation',
       'Explainable decision support',
+      'Unlimited processing and seats',
     ],
+    limits: ['No free tier', 'Annual subscription'],
     sports: ['Motorsport', 'Athletics', 'Football'],
   },
 ]
@@ -354,86 +370,143 @@ export type Plan = {
   id: string
   index: string
   name: string
+  level: string
+  access: string
   audience: string
   monthly: number | null
   annual: number | null
   description: string
   features: string[]
+  limits: string[]
   highlight?: boolean
   cta: string
 }
 
 export const plans: Plan[] = [
   {
-    id: 'scout',
+    id: 'lite',
     index: '01',
-    name: 'Scout',
-    audience: 'For creators & independent analysts',
-    monthly: 49,
-    annual: 39,
-    description: 'A fast, focused way to turn footage into clips, patterns, and a sharper point of view.',
+    name: 'Lite',
+    level: 'Level 01',
+    access: 'Free tier',
+    audience: 'For creators, scouts & first looks',
+    monthly: 0,
+    annual: 0,
+    description:
+      'The generous free tier. The same core intelligence, with a light hand on the advanced controls — enough to turn footage into clips, patterns and a sharper point of view.',
     features: [
-      'Aur1 perception engine',
-      '10 hours of video processing / month',
-      'Clip search and highlight export',
-      'Single-seat workspace',
-      'Email support',
+      'Core perception: tracking, events, clips',
+      '30 hours of footage every month',
+      'Highlight export and natural-language search',
+      'One seat, three saved workspaces',
+      'Community support',
     ],
-    cta: 'Start with Scout',
+    limits: ['Single camera angle', 'No tactical dashboards', 'No live match mode'],
+    cta: 'Start free',
   },
   {
-    id: 'club',
+    id: 'pro',
     index: '02',
-    name: 'Club',
-    audience: 'For teams & performance departments',
-    monthly: 189,
-    annual: 149,
-    description: 'The full tactical layer for organizations that need a shared, repeatable read of the game.',
+    name: 'Pro',
+    level: 'Level 02',
+    access: 'Free tier + subscription',
+    audience: 'For analysts & performance teams',
+    monthly: 39,
+    annual: 31,
+    description:
+      'Everything Lite does, plus the tactical layer that turns events into a shared language. A smaller free allowance, a much larger picture.',
     features: [
-      'Aur1 + Aur2 engines',
-      '75 hours of video processing / month',
+      'Everything in Lite, plus:',
       'Tactical dashboards and opponent reports',
-      '5 seats with shared workspaces',
-      'Priority onboarding',
+      '150 hours of footage every month',
+      'Two angles fused per session',
+      'Five seats with shared workspaces',
+      'Priority support and onboarding',
     ],
+    limits: ['Five free hours each month', 'Live match mode is an add-on'],
     highlight: true,
-    cta: 'Talk about Club',
+    cta: 'Choose Pro',
   },
   {
-    id: 'league',
+    id: 'ultimate',
     index: '03',
-    name: 'League',
+    name: 'Ultimate',
+    level: 'Level 03',
+    access: 'Subscription only',
     audience: 'For leagues, broadcasters & federations',
-    monthly: null,
-    annual: null,
-    description: 'A bespoke intelligence layer for high-volume, multi-angle, live operations at scale.',
+    monthly: 149,
+    annual: 119,
+    description:
+      'The most advanced Aureon: live inference, unlimited angles and outputs built for broadcast. No free tier — this one is for operations that cannot wait for the replay.',
     features: [
-      'Aur1 + Aur2 + Aur3 engines',
-      'Unlimited processing and live inference',
-      'Multi-angle fusion and broadcast outputs',
-      'Custom seats, roles, and integrations',
+      'Everything in Pro, plus:',
+      'Live inference and predictive foresight',
+      'Unlimited processing and camera angles',
+      'Broadcast-ready and custom outputs',
+      'Custom seats, roles and integrations',
       'Dedicated success team',
     ],
-    cta: 'Design a League',
+    limits: ['No free tier', 'Annual subscription'],
+    cta: 'Talk about Ultimate',
   },
 ]
 
 export const comparisonRows = [
-  { label: 'Perception / Aur1', values: [true, true, true] },
-  { label: 'Tactical understanding / Aur2', values: [false, true, true] },
-  { label: 'Predictive foresight / Aur3', values: [false, false, true] },
-  { label: 'Multi-angle fusion', values: [false, '2 angles', 'unlimited'] },
-  { label: 'Live match operation', values: [false, 'add-on', true] },
+  { label: 'Core perception & clip search', values: [true, true, true] },
+  { label: 'Tactical understanding', values: [false, true, true] },
+  { label: 'Live foresight', values: [false, 'Add-on', true] },
+  { label: 'Free allowance', values: ['30 h / month', '5 h / month', 'None'] },
+  { label: 'Angles fused', values: ['1', '2', 'Unlimited'] },
+  { label: 'Seats', values: ['1', '5', 'Custom'] },
   { label: 'Custom outputs & integrations', values: [false, false, true] },
 ]
+
+export const persona = {
+  designation: 'Observer-class / Unit 01',
+  height: '1.94 m',
+  sense: 'Monocular gold aperture, 240 fps',
+  power: '14 h in the field / overnight dock',
+  temperament: 'Patient, curious, quietly funny',
+  promise: 'Will not get bored, blink, or guess without evidence',
+  traits: [
+    { label: 'Patient', note: 'Will watch the same passage forty times and still take notes.' },
+    { label: 'Curious', note: 'Asks why before how, then asks again.' },
+    { label: 'Direct', note: 'Answers like a teammate, not a manual.' },
+    { label: 'Dry', note: 'Keeps the joke short and the evidence long.' },
+  ],
+  greetings: [
+    'Hello. I have been watching the warm-up.',
+    'You found the quietest corner of the site. Good place to think.',
+    'Ask me something difficult. I like those.',
+    'I do not blink. It is not a metaphor.',
+  ],
+  quote: {
+    line: 'I do not get tired. I get curious.',
+    source: 'Aureon, asked why it never looks away',
+  },
+  fieldNotes: [
+    {
+      time: '18:42',
+      note: 'A full-back checked his shoulder twice in four seconds. Nobody passed to him. He was right anyway.',
+    },
+    {
+      time: '19:07',
+      note: 'The crowd stood before the shot. They saw it first. I would like to know how.',
+    },
+    {
+      time: '21:15',
+      note: 'Rain changed the bounce by three per cent. The batters adjusted inside one over. I am still learning from that.',
+    },
+  ],
+}
 
 export type ChatAction = { label: string; target: string }
 
 export const suggestedPrompts = [
-  'Which Aur engine fits my team?',
+  'Which model fits my team?',
   'Show me what Aureon sees',
   'What does the podcast sound like?',
-  'Compare the plans',
+  'Compare Lite, Pro & Ultimate',
 ]
 
 export const chatResponses: {
@@ -444,32 +517,32 @@ export const chatResponses: {
   {
     keywords: ['price', 'pricing', 'plan', 'cost', 'subscribe', 'subscription', 'trial'],
     response:
-      'Prototype pricing is €39/month billed annually (€49 monthly) for Scout, and €149/month annually (€189 monthly) for Club. League is a custom engagement. Scout is built around Aur1; Club adds Aur2; League unlocks Aur3 and live operations. I can take you to the full comparison.',
+      'Lite is free and genuinely generous: 30 hours of footage a month and the core perception layer. Pro starts with a smaller free allowance — five hours a month — then €31/month billed annually (€39 monthly) for tactical dashboards, two angles and five seats. Ultimate is subscription only at €119/month annually (€149 monthly): live foresight, unlimited angles and broadcast outputs. These are prototype terms, but the logic is real.',
     action: { label: 'See the plans', target: '#access' },
   },
   {
-    keywords: ['aur1', 'perception', 'fast', 'clip', 'highlight'],
+    keywords: ['lite', 'free', 'perception', 'fast', 'clip', 'highlight'],
     response:
-      'Aur1 is my perception layer: real-time tracking, event detection, and searchable clips. Choose it when speed and retrieval matter more than tactical depth.',
-    action: { label: 'Explore Aur1', target: '#engines' },
+      'Lite is my level one: real-time tracking, event detection and searchable clips, with 30 free hours a month. Choose it when speed and retrieval matter more than tactical depth — and when you would rather start without a card.',
+    action: { label: 'Explore Lite', target: '#engines' },
   },
   {
-    keywords: ['aur2', 'tactical', 'coach', 'formation', 'analysis'],
+    keywords: ['pro', 'tactical', 'coach', 'formation', 'analysis', 'dashboard'],
     response:
-      'Aur2 is where events become understanding. It reads shape, pressure, space, and player roles across a season — the layer most coaching and performance teams live inside.',
-    action: { label: 'Explore Aur2', target: '#engines' },
+      'Pro is where events become understanding. It reads shape, pressure, space and player roles across a season — the level most coaching and performance teams live inside. It keeps a small free tier, then opens up properly.',
+    action: { label: 'Explore Pro', target: '#engines' },
   },
   {
-    keywords: ['aur3', 'predict', 'forecast', 'broadcast', 'live', 'foresight'],
+    keywords: ['ultimate', 'predict', 'forecast', 'broadcast', 'live', 'foresight'],
     response:
-      'Aur3 is the foresight layer. It fuses multiple angles and match context to model what is likely next, with explanations a broadcast desk or technical director can actually use.',
-    action: { label: 'Explore Aur3', target: '#engines' },
+      'Ultimate is the foresight level, and the only one without a free tier. It fuses every angle and the live match state to model what is likely next, with explanations a broadcast desk or technical director can actually use.',
+    action: { label: 'Explore Ultimate', target: '#engines' },
   },
   {
-    keywords: ['engine', 'model', 'which', 'difference', 'compare'],
+    keywords: ['engine', 'model', 'which', 'difference', 'compare', 'levels'],
     response:
-      'Think of the Aur engines as layers of attention: Aur1 sees, Aur2 understands, Aur3 anticipates. They can run alone, but they are designed to compound. Tell me your sport and workflow and I will point you to the right entry point.',
-    action: { label: 'Open the engine map', target: '#engines' },
+      'Lite, Pro and Ultimate are levels of the same mind, not three different products. Lite sees, Pro understands, Ultimate anticipates — and each level keeps everything below it. Tell me your sport and your workflow and I will point you to the right entry.',
+    action: { label: 'Open the model map', target: '#engines' },
   },
   {
     keywords: ['podcast', 'signal', 'youtube', 'episode', 'show', 'guest'],
@@ -486,7 +559,7 @@ export const chatResponses: {
   {
     keywords: ['robot', 'who are you', 'yourself', 'aureon', 'meet', 'human'],
     response:
-      'I am Aureon: a robot and an agent built to observe sport with patience. My body lets me be present; my Aur engines let me understand what I see. I am not here to replace the coach. I am here to give the coach a second, tireless set of eyes.',
+      'I am Aureon: a robot and an agent built to observe sport with patience. My body lets me be present; my Aur mind lets me understand what I see. I do not get bored, I do not blink, and I do not guess without evidence. I am not here to replace the coach — only to give the coach a second, tireless set of eyes.',
     action: { label: 'Meet Aureon', target: '#presence' },
   },
   {
@@ -498,20 +571,32 @@ export const chatResponses: {
   {
     keywords: ['hello', 'hi', 'hey', 'start'],
     response:
-      'I am here. Ask me about the Aur engines, the arenas I read, the SIGNAL podcast, or the right way to begin. Or tell me what you want to understand about your game.',
+      'I am here. Ask me about Lite, Pro and Ultimate, the arenas I read, the SIGNAL podcast, or the right way to begin. Or tell me what you want to understand about your game.',
   },
 ]
 
 export const fallbackResponse =
-  'I can help you find the right engine, understand a sport-specific workflow, compare access levels, or step into SIGNAL. For this prototype I am working from a designed response set — tell me which part of Aureon you want to see.'
+  'I can help you choose a level, understand a sport-specific workflow, compare Lite, Pro and Ultimate, or step into SIGNAL. For this prototype I am working from a designed response set — tell me which part of Aureon you want to see.'
 
 export function getChatReply(message: string) {
   const normalized = message.toLowerCase()
+  const matches = (keyword: string) => {
+    if (keyword.length > 4) return normalized.includes(keyword)
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return new RegExp(`\\b${escaped}\\b`).test(normalized)
+  }
+  const mentionedModels = ['lite', 'pro', 'ultimate'].filter((name) =>
+    new RegExp(`\\b${name}\\b`).test(normalized),
+  )
+  if (mentionedModels.length > 1) {
+    const comparison = chatResponses.find((entry) => entry.keywords.includes('compare'))
+    if (comparison) return comparison
+  }
   const scored = chatResponses
     .map((entry) => ({
       entry,
       score: entry.keywords.reduce((total, keyword) => {
-        if (normalized.includes(keyword)) return total + (keyword.length > 4 ? 2 : 1)
+        if (matches(keyword)) return total + (keyword.length > 4 ? 2 : 1)
         return total
       }, 0),
     }))

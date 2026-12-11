@@ -40,3 +40,10 @@
 - [x] Include semantic content, route-specific metadata, social preview metadata, favicon, route manifest, and a static production build.
 - [x] Verify the production build, route manifest, accessibility basics, and absence of console/runtime errors.
 - [x] Prepare the project for a GitHub handoff and record a checkpoint after the user-visible prototype is complete.
+
+## 9. Character upgrade and Lite / Pro / Ultimate levels
+- [x] Use the supplied Aureon robot as the presence character: checkerboard removed, composited on the stage black, framed by the media panel with scan, reticle corners and a first-person greeting bubble ("Say hello" cycles through Aureon's lines).
+- [x] Personify Aureon where it belongs: Observer-class dossier (designation, height, sense, power, temperament, promise), four personality traits, an in-character quote, first-person field notes, hero and closing lines in Aureon's voice, and chat replies that speak as Aureon.
+- [x] Rename the three models to Lite, Pro and Ultimate across the model explorer, analysis layers, pricing, comparison table, navigation, chat responses and metadata copy.
+- [x] Refine the model descriptions into levels: all three do almost the same core work; Lite is generous on the free tier (30 h/month) and limited on some features (single angle, no tactical dashboards, no live mode); Pro adds more features with a smaller free tier (5 h/month, live mode add-on); Ultimate is paid subscriptions only and the most advanced (live inference, unlimited angles, broadcast outputs).
+- [x] Show the level logic honestly: access tags, "held back at this level" lists, free allowance row, seats and angles in the comparison table; keep prototype-pricing labelling.

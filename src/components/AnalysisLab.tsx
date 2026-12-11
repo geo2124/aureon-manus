@@ -11,9 +11,10 @@ const modes = [
     id: 'perceive',
     code: '01',
     label: 'Perceive',
+    model: 'Lite',
     title: 'Every body. Every movement.',
     description:
-      'Aur1 separates players, officials, and the ball from the noise of the feed, then gives every movement a time, a place, and a name.',
+      'Lite strips the noise first: players, officials and the ball separated from the feed, every movement given a time, a place and a name.',
     stats: [
       { label: 'Objects tracked', value: '27' },
       { label: 'Frame confidence', value: '98.4%' },
@@ -25,9 +26,10 @@ const modes = [
     id: 'understand',
     code: '02',
     label: 'Understand',
+    model: 'Pro',
     title: 'The shape inside the action.',
     description:
-      'Aur2 turns bodies into relationships: the line that is about to break, the press that has lost its angle, the space opening behind the ball.',
+      'Pro turns those bodies into relationships: the line about to break, the press that lost its angle, the space opening behind the ball.',
     stats: [
       { label: 'Passing lanes', value: '08' },
       { label: 'Space control', value: '61%' },
@@ -39,9 +41,10 @@ const modes = [
     id: 'anticipate',
     code: '03',
     label: 'Anticipate',
+    model: 'Ultimate',
     title: 'The next picture, before it exists.',
     description:
-      'Aur3 fuses the live state with learned patterns to model what is likely next — and explains the evidence behind the probability.',
+      'Ultimate fuses the live state with learned patterns to model what is likely next, then shows the evidence behind the probability.',
     stats: [
       { label: 'Line-break chance', value: '72%' },
       { label: 'Time to event', value: '2.4s' },
@@ -144,8 +147,8 @@ export function AnalysisLab() {
                 </button>
               ))}
               <div className="lab__mode-note">
-                <span className="mono-label">Aur stack</span>
-                <p>Aur1 sees. Aur2 understands. Aur3 anticipates.</p>
+                <span className="mono-label">Level stack</span>
+                <p>Lite sees. Pro understands. Ultimate anticipates.</p>
               </div>
             </div>
 
@@ -254,7 +257,7 @@ export function AnalysisLab() {
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="eyebrow">Layer {mode.code} / {mode.label}</span>
+                  <span className="eyebrow">Layer {mode.code} / {mode.label} · {mode.model}</span>
                   <h3>{mode.title}</h3>
                   <p>{mode.description}</p>
                   <div className="lab__stats">

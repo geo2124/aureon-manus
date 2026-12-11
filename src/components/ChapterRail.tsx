@@ -2,7 +2,7 @@ const chapters = [
   { id: 'threshold', number: '01', label: 'Threshold' },
   { id: 'presence', number: '02', label: 'Presence' },
   { id: 'perception', number: '03', label: 'Perception' },
-  { id: 'engines', number: '04', label: 'Engines' },
+  { id: 'engines', number: '04', label: 'Models' },
   { id: 'sports', number: '05', label: 'Arenas' },
   { id: 'signal', number: '06', label: 'Signal' },
   { id: 'access', number: '07', label: 'Access' },

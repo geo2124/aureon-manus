@@ -5,6 +5,12 @@ import { openAureonChat } from '../lib/chat'
 import { Reveal } from './Reveal'
 import { SectionIntro } from './SectionIntro'
 
+const planFeet: Record<string, [string, string]> = {
+  lite: ['No card needed', 'Free forever'],
+  pro: ['No setup fee', 'Cancel anytime'],
+  ultimate: ['Subscription only', 'Dedicated onboarding'],
+}
+
 export function Pricing() {
   const [annual, setAnnual] = useState(true)
 
@@ -13,7 +19,7 @@ export function Pricing() {
       <div className="page-shell">
         <SectionIntro
           index="07"
-          eyebrow="Access / Choose your depth"
+          eyebrow="Access / Choose your level"
           title={
             <>
               Begin with a question.
@@ -21,7 +27,7 @@ export function Pricing() {
               <span className="text-gold">Scale with the answer.</span>
             </>
           }
-          copy="Access to Aureon is designed around how deeply you need to see. Start with the moments, build a tactical language, or run intelligence across an entire competition."
+          copy="Every level runs the same core intelligence. Lite gives most of it away on a generous free tier, Pro adds the tactical layer with a smaller free allowance, and Ultimate is subscription only — the deepest, fastest version of me."
         />
 
         <Reveal className="pricing__bar" y={20}>
@@ -62,8 +68,19 @@ export function Pricing() {
                     <span>{plan.audience}</span>
                   </div>
                 </div>
+
+                <div className="price-plan__tags">
+                  <span className="tag">{plan.level}</span>
+                  <span className="tag tag--gold">{plan.access}</span>
+                </div>
+
                 <div className="price-plan__price">
-                  {price === null ? (
+                  {price === 0 ? (
+                    <>
+                      <strong className="price-plan__free">Free</strong>
+                      <span>forever, no card</span>
+                    </>
+                  ) : price === null ? (
                     <>
                       <strong>Let&apos;s talk</strong>
                       <span>custom access</span>
@@ -87,17 +104,29 @@ export function Pricing() {
                     </li>
                   ))}
                 </ul>
+                <div className="price-plan__limits">
+                  <span className="mono-label">Held back at this level</span>
+                  <ul>
+                    {plan.limits.map((limit) => (
+                      <li key={limit}>
+                        <Minus size={13} strokeWidth={1.6} aria-hidden="true" />
+                        {limit}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <button
                   type="button"
                   className={`button ${plan.highlight ? 'button--gold' : 'button--outline'}`}
-                  onClick={() => openAureonChat(`I would like to talk about the ${plan.name} plan.`)}
+                  onClick={() => openAureonChat(`I would like to talk about the ${plan.name} level.`)}
                 >
                   {plan.cta}
                   <MoveUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
                 </button>
                 <div className="price-plan__foot">
-                  <span>No setup fee</span>
-                  <span>Cancel anytime</span>
+                  {planFeet[plan.id]?.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
                 </div>
               </Reveal>
             )
@@ -110,14 +139,14 @@ export function Pricing() {
               <span className="eyebrow">The detail</span>
               <h3>What changes as you go deeper.</h3>
             </div>
-            <p>All plans include secure workspaces, versioned outputs, and access to the Aureon design language.</p>
+            <p>Every level includes the core perception layer, secure workspaces and versioned outputs. The differences are depth, reach and how much comes for free.</p>
           </div>
-          <div className="comparison__table" role="table" aria-label="Plan feature comparison">
+          <div className="comparison__table" role="table" aria-label="Level feature comparison">
             <div className="comparison__row comparison__row--head" role="row">
               <span role="columnheader">Capability</span>
-              <span role="columnheader">Scout</span>
-              <span role="columnheader">Club</span>
-              <span role="columnheader">League</span>
+              <span role="columnheader">Lite</span>
+              <span role="columnheader">Pro</span>
+              <span role="columnheader">Ultimate</span>
             </div>
             {comparisonRows.map((row) => (
               <div className="comparison__row" role="row" key={row.label}>
@@ -139,9 +168,9 @@ export function Pricing() {
         </Reveal>
 
         <Reveal className="pricing__close" y={20}>
-          <p>Not sure where to begin? <span>Aureon can help you choose.</span></p>
-          <button type="button" className="text-link" onClick={() => openAureonChat('Which plan is right for my team?')}>
-            Find your entry point <MoveUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
+          <p>Not sure which level? <span>Aureon will ask the right questions.</span></p>
+          <button type="button" className="text-link" onClick={() => openAureonChat('Which model is right for my team?')}>
+            Find your level <MoveUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </Reveal>
       </div>

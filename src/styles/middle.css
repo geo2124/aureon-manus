@@ -604,10 +604,17 @@
 .engine-detail__name h3 {
   color: var(--bone);
   font-family: var(--font-display);
-  font-size: clamp(5rem, 8.5vw, 9rem);
+  font-size: clamp(3.2rem, 6.2vw, 7rem);
   font-weight: 600;
   line-height: 0.78;
   letter-spacing: -0.08em;
+}
+
+.engine-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.2rem;
 }
 
 .engine-detail__tagline {
@@ -688,6 +695,33 @@
   color: var(--gold);
   font-family: var(--font-mono);
   font-size: 0.75rem;
+}
+
+.engine-detail__limits {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.engine-detail__limits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.6rem;
+  margin-top: 0.75rem;
+}
+
+.engine-detail__limits li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--bone-faint);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.engine-detail__limits svg {
+  color: var(--gold-deep);
+  flex: 0 0 auto;
 }
 
 .engine-detail__bottom {

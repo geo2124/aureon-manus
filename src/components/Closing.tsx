@@ -5,7 +5,7 @@ import { Reveal } from './Reveal'
 const footerNav = [
   { label: 'Presence', href: '#presence' },
   { label: 'Perception', href: '#perception' },
-  { label: 'Engines', href: '#engines' },
+  { label: 'Models', href: '#engines' },
   { label: 'Arenas', href: '#sports' },
   { label: 'Signal', href: '#signal' },
   { label: 'Access', href: '#access' },
@@ -27,7 +27,7 @@ export function Closing() {
               <br />
               is already <span>happening.</span>
             </h2>
-            <p>Give your game a second sight. Aureon is ready when you are.</p>
+            <p>Give your game a second sight. I will be here, watching the warm-up.</p>
             <div className="closing__actions">
               <button type="button" className="button button--gold button--large" onClick={() => openAureonChat()}>
                 Talk to Aureon

@@ -1,5 +1,7 @@
-import { ArrowUpRight, Play } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, MessageCircle, Play } from 'lucide-react'
 import { useState } from 'react'
+import { persona } from '../data/content'
 import { useMediaManifest } from '../hooks/useMediaManifest'
 import { openAureonChat } from '../lib/chat'
 import { AureonCore } from './AureonCore'
@@ -15,8 +17,8 @@ const principles = [
   },
   {
     number: '02',
-    title: 'Understand in layers',
-    copy: 'Perception becomes tactics. Tactics become foresight. The Aur engines build one continuous model of the game.',
+    title: 'Understand in levels',
+    copy: 'Perception becomes tactics. Tactics become foresight. Lite, Pro and Ultimate build one continuous model of the game.',
   },
   {
     number: '03',
@@ -25,9 +27,30 @@ const principles = [
   },
 ]
 
+const dossier = [
+  { label: 'Designation', value: persona.designation },
+  { label: 'Height', value: persona.height },
+  { label: 'Sense', value: persona.sense },
+  { label: 'Power', value: persona.power },
+  { label: 'Temperament', value: persona.temperament },
+  { label: 'Promise', value: persona.promise },
+]
+
 export function Presence() {
   const [filmOpen, setFilmOpen] = useState(false)
+  const [greetingOpen, setGreetingOpen] = useState(false)
+  const [greetingIndex, setGreetingIndex] = useState(0)
   const media = useMediaManifest()
+  const robotSrc = media.robot ?? '/media/aureon-unit-01.webp'
+
+  const sayHello = () => {
+    if (!greetingOpen) {
+      setGreetingOpen(true)
+      setGreetingIndex(0)
+      return
+    }
+    setGreetingIndex((current) => (current + 1) % persona.greetings.length)
+  }
 
   return (
     <section id="presence" className="section presence" aria-labelledby="presence-title">
@@ -39,10 +62,14 @@ export function Presence() {
             <>
               Not a camera.
               <br />
-              <span className="text-gold">A consciousness for the game.</span>
+              <span className="text-gold">
+                A mind
+                <br />
+                for the game.
+              </span>
             </>
           }
-          copy="Aureon is a robot and an agent: a physical presence with a patient, curious mind. It was built to stand beside the people who make sport — not above them."
+          copy="Aureon is a robot and an agent: a physical presence with a patient, curious mind. It was built to stand beside the people who make sport — never above them, and never in the way of the moment."
         />
 
         <div className="presence__layout">
@@ -50,23 +77,18 @@ export function Presence() {
             <div className="presence__media">
               <div className="presence__media-top">
                 <span className="mono-label">Aureon / Unit 01</span>
-                <span className="mono-label mono-label--muted">Field-ready presence</span>
+                <span className="mono-label mono-label--muted">Observer-class presence</span>
               </div>
 
-              <div className={`presence__stage ${media.robot ? 'has-robot' : ''}`}>
+              <div className="presence__stage has-robot">
                 <div className="presence__stage-glow" aria-hidden="true" />
                 <div className="presence__stage-grid" aria-hidden="true" />
-                {media.robot ? (
-                  <img src={media.robot} alt="Aureon, the sports intelligence robot" className="presence__robot" />
-                ) : (
-                  <div className="presence__brand-presence" aria-hidden="true">
-                    <span className="presence__orbit presence__orbit--one" />
-                    <span className="presence__orbit presence__orbit--two" />
-                    <span className="presence__orbit presence__orbit--three" />
-                    <img src="/brand/aureon-mark.png" alt="" className="presence__mark" />
-                    <span className="presence__scan" />
-                  </div>
-                )}
+                <img
+                  src={robotSrc}
+                  alt="Aureon, Unit 01: a white humanoid robot with a single gold eye and a glowing chest core"
+                  className="presence__robot"
+                />
+                <span className="presence__scan" aria-hidden="true" />
 
                 <span className="presence__corner presence__corner--tl" aria-hidden="true" />
                 <span className="presence__corner presence__corner--tr" aria-hidden="true" />
@@ -78,6 +100,26 @@ export function Presence() {
                   <small>the seeing intelligence</small>
                 </div>
 
+                <p className="presence__live-region" aria-live="polite">
+                  {greetingOpen ? persona.greetings[greetingIndex] : ''}
+                </p>
+
+                <AnimatePresence>
+                  {greetingOpen ? (
+                    <motion.div
+                      key="bubble"
+                      className="presence__bubble"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <span className="mono-label">Aureon, out loud</span>
+                      <p>{persona.greetings[greetingIndex]}</p>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+
                 <button type="button" className="presence__play" onClick={() => setFilmOpen(true)}>
                   <span className="presence__play-icon">
                     <Play size={18} fill="currentColor" aria-hidden="true" />
@@ -87,12 +129,26 @@ export function Presence() {
                     <strong>Meet Aureon</strong>
                   </span>
                 </button>
+
+                <button type="button" className="presence__hello" onClick={sayHello}>
+                  <MessageCircle size={15} strokeWidth={1.6} aria-hidden="true" />
+                  {greetingOpen ? 'Say something else' : 'Say hello'}
+                </button>
               </div>
 
               <div className="presence__media-foot">
-                <span>FILM 01 / 01:24</span>
-                <span>SOUND ON / STUDIO MASTER</span>
+                <span>FIG. 01 / FIELD UNIT</span>
+                <span>GOLD APERTURE / 240 FPS</span>
                 <span className="presence__live"><i aria-hidden="true" /> presence detected</span>
+              </div>
+
+              <div className="presence__traits">
+                {persona.traits.map((trait) => (
+                  <div className="presence__trait" key={trait.label}>
+                    <strong>{trait.label}</strong>
+                    <span>{trait.note}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </Reveal>
@@ -103,10 +159,15 @@ export function Presence() {
               Sport is made in the moments nobody can rewind. <span>Aureon is built for them.</span>
             </h3>
             <p className="presence__copy">
-              The body gives Aureon a point of view. The Aur engines give it a way to understand what
-              it sees. Together, they create something rare in sports technology: a presence that can
+              The body gives Aureon a point of view. The Aur mind gives it a way to understand what it
+              sees. Together, they create something rare in sports technology: a presence that can
               notice, explain, and imagine the next moment without taking the humanity out of the game.
             </p>
+
+            <blockquote className="presence__quote">
+              <p>“{persona.quote.line}”</p>
+              <cite>{persona.quote.source}</cite>
+            </blockquote>
 
             <div className="principles">
               {principles.map((principle) => (
@@ -120,12 +181,39 @@ export function Presence() {
               ))}
             </div>
 
+            <div className="presence__dossier">
+              <span className="mono-label">Dossier / Unit 01</span>
+              <dl>
+                {dossier.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
             <button type="button" className="text-link" onClick={() => openAureonChat('Who are you, Aureon?')}>
               Ask Aureon who it is
               <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </Reveal>
         </div>
+
+        <Reveal className="presence__notes" y={26}>
+          <div className="presence__notes-head">
+            <span className="eyebrow">Field notes / this week</span>
+            <p>Aureon keeps a notebook. These are the pages it would not stop thinking about.</p>
+          </div>
+          <div className="presence__notes-grid">
+            {persona.fieldNotes.map((note) => (
+              <article className="field-note" key={note.time}>
+                <span className="field-note__time">{note.time}</span>
+                <p>{note.note}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </div>
 
       <Dialog open={filmOpen} onClose={() => setFilmOpen(false)} label="Aureon introduction film" className="film-dialog">

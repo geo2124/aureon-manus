@@ -46,7 +46,8 @@ export function Hero() {
 
           <motion.p className="hero__lede" variants={item}>
             Aureon is an AI robot and agent that watches sport the way a great analyst does — with
-            patience, context, and a feel for what is about to happen.
+            patience, context, and a feel for what is about to happen. It does not get tired. It gets
+            curious.
           </motion.p>
 
           <motion.div className="hero__actions" variants={item}>
@@ -66,7 +67,7 @@ export function Hero() {
           <motion.div className="hero__proof" variants={item}>
             <div className="hero__proof-item">
               <strong>03</strong>
-              <span>layered engines</span>
+              <span>model levels</span>
             </div>
             <div className="hero__proof-item">
               <strong>06</strong>

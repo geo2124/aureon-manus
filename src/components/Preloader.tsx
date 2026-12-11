@@ -30,7 +30,7 @@ export function Preloader() {
               <span className="preloader__orbit" />
             </div>
             <span className="preloader__label">AUREON</span>
-            <span className="preloader__status">synthesizing perception</span>
+            <span className="preloader__status">opening my eyes</span>
           </div>
           <div className="preloader__line">
             <span />

@@ -2,7 +2,7 @@
 
 ## Product intent
 
-Aureon is a sports intelligence presence, not a conventional analytics dashboard. This project is a front-end design and UI/UX prototype for a cinematic product site: a persona-led introduction to Aureon, its Aur1/Aur2/Aur3 engines, multi-sport video intelligence, a YouTube-first podcast concept, pricing, and a simulated conversational concierge. There is no backend, database, authentication, payments, or real AI connection.
+Aureon is a sports intelligence presence, not a conventional analytics dashboard. This project is a front-end design and UI/UX prototype for a cinematic product site: a persona-led introduction to Aureon, its Lite/Pro/Ultimate model levels, multi-sport video intelligence, a YouTube-first podcast concept, pricing, and a simulated conversational concierge. There is no backend, database, authentication, payments, or real AI connection.
 
 The approved blueprint is the product plan. This document records the implementation architecture and the design decisions used to execute it.
 
@@ -11,12 +11,12 @@ The approved blueprint is the product plan. This document records the implementa
 Single-page cinematic experience with anchored chapters, persistent navigation, and a conversational layer:
 
 1. **Threshold** — hero with the AUREON wordmark, oversized promise, live WebGL "Aureon Core," system telemetry, and entry points.
-2. **Presence** — Aureon as a character; official intro film and robot media placements, mission copy, operating principles.
+2. **Presence** — Aureon as a character: supplied Unit 01 robot render, dossier, personality traits, spoken greetings, first-person field notes, mission copy and operating principles.
 3. **Perception** — interactive analysis lab showing footage → perception → tactical insight across three modes.
-4. **Intelligence** — Aur engine explorer: Aur1 speed, Aur2 understanding, Aur3 foresight, with comparison profiles and use cases.
+4. **Intelligence** — model explorer: Lite perception, Pro understanding, Ultimate foresight, presented as three levels of access (free, free + subscription, subscription only) with unlocks, limits and use cases.
 5. **Arena** — multi-sport selector with adaptive field visual and sport-specific intelligence outputs.
 6. **Signal** — Aureon podcast universe: studio format, episode browser, guest concept, YouTube-first player treatment.
-7. **Access** — pricing tiers with monthly/annual toggle, clear inclusions, and chat entry points.
+7. **Access** — Lite/Pro/Ultimate pricing levels with monthly/annual toggle, free allowance, held-back features, and chat entry points.
 8. **Conversation** — simulated Aureon chat with suggested prompts, typing states, voice-input affordance, and contextual navigation actions.
 9. **Close** — final brand statement and footer.
 
@@ -107,18 +107,19 @@ Aureon Gold — `#D9B35B`, with highlight `#F2D28A` and deep bronze `#8C6A2E`.
 
 ## Content assumptions
 
-- Aur1: real-time perception, tagging, highlights, and fast clip retrieval.
-- Aur2: tactical understanding, player/team performance, and coaching workflows.
-- Aur3: multi-angle contextual and predictive intelligence for broadcast and elite operations.
+All three levels do the same core work; they differ in access and depth:
+- Lite: free tier, generous (30 h/month), core perception, clips and highlights; limited on tactical dashboards, live mode and multi-angle.
+- Pro: free tier plus subscription (5 free h/month), tactical understanding, two angles, five seats; live mode is an add-on.
+- Ultimate: subscription only, most advanced; live inference, unlimited angles, broadcast outputs and custom integrations.
+- Persona: Observer-class Unit 01, patient/curious/direct/dry, speaks in short first-person lines and keeps a field notebook.
 - Sports covered: football, basketball, tennis, athletics, motorsport, cricket.
 - Podcast working title: **SIGNAL**, a studio-produced Aureon conversation show with guests, published YouTube-first.
 - Pricing is explicitly labeled as prototype/illustrative pricing and can be replaced with commercial terms.
 
 ## Media contract
 
-`public/media/` is reserved for:
-- `aureon-intro.mp4` (official introduction film)
-- `aureon-robot.png` or `.webp` (hero/presence cutout, transparent preferred)
-- `aureon-still-01.jpg` … (additional editorial stills)
+`public/media/` holds:
+- `aureon-unit-01.webp` — the supplied robot render, checkerboard removed and composited on the stage black.
+- `manifest.json` — points `robot` at the render and reserves `introVideo` / `stills` for later media.
 
-Until those files arrive, the presence chapter uses a finished brand-led media stage rather than a broken image. The layout is designed for replacement without structural changes.
+The film dialog falls back to a finished brand-led premiere state until an intro video is supplied.
